@@ -65,3 +65,23 @@ form?.addEventListener('submit', (event) => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Hero slider (arrows + progress bars)
+const slides = [...document.querySelectorAll('.hero-slide')];
+const bars = [...document.querySelectorAll('.hero-bar')];
+let current = 0, timer;
+function showSlide(i) {
+  current = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('active', k === current));
+  bars.forEach((b, k) => b.classList.toggle('active', k === current));
+}
+function autoSlide() {
+  clearInterval(timer);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = setInterval(() => showSlide(current + 1), 6500);
+  }
+}
+document.querySelector('#hero-next')?.addEventListener('click', () => { showSlide(current + 1); autoSlide(); });
+document.querySelector('#hero-prev')?.addEventListener('click', () => { showSlide(current - 1); autoSlide(); });
+bars.forEach((b, k) => b.addEventListener('click', () => { showSlide(k); autoSlide(); }));
+autoSlide();

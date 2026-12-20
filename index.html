@@ -21,37 +21,53 @@
 
 
   <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Unity Schools Sango Ota home">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span class="brand-text"><strong>Unity Schools</strong><small>Sango Ota</small></span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#academics">Academics</a>
-        <a href="#admissions">Admissions</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#faq">FAQs</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-primary btn-small" href="#admissions">Enquire Now</a>
-      </nav>
+    <div class="container">
+      <div class="nav-pill">
+        <a class="brand" href="#home" aria-label="Unity School home">Unity School</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#academics">Academics</a>
+          <a href="#admissions">Admissions</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-enroll" href="#admissions">Enroll Now</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide slide-main active"></div>
+        <div class="hero-slide slide-classroom"></div>
+        <div class="hero-slide slide-teacher"></div>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content">
-        <h1 class="hero-title">Unity School</h1>
-        <p class="hero-motto"><span class="motto-serif">the home of</span> <span class="motto-success">success</span></p>
-        <a class="btn-enroll" href="#admissions">Enroll Your Child Now</a>
+      <div class="container hero-content">
+        <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span> Admissions open</p>
+        <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Welcome to Unity School</p>
+        <h1 class="hero-title">Not just a<br />school, but the<br /><span class="title-accent">home of <span class="motto-success">success</span>.</span></h1>
+        <p class="hero-sub">Quality education in Sango Ota, Ogun State — where character, confidence and academic excellence grow together.</p>
+        <div class="hero-cta">
+          <a class="btn-enroll" href="#admissions">Enroll Your Child <span aria-hidden="true">→</span></a>
+          <a class="btn-learn" href="#about">Learn More About Us</a>
+        </div>
+      </div>
+      <div class="container hero-controls-wrap">
+        <div class="hero-controls">
+          <button class="hero-arrow" id="hero-prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="hero-arrow" id="hero-next" type="button" aria-label="Next slide">›</button>
+        </div>
+        <div class="hero-progress" role="tablist" aria-label="Hero slides">
+          <button class="hero-bar active" type="button" aria-label="Slide 1"></button>
+          <button class="hero-bar" type="button" aria-label="Slide 2"></button>
+          <button class="hero-bar" type="button" aria-label="Slide 3"></button>
+        </div>
       </div>
     </section>
 
@@ -230,7 +246,9 @@
     </div>
   </footer>
 
-  <a class="floating-call" href="tel:+2348036561110" aria-label="Call Unity Schools">☎</a>
+  <a class="floating-whatsapp" href="https://wa.me/2348036561110" target="_blank" rel="noopener" aria-label="Chat with Unity School on WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.3.9.9-3.2-.2-.4c-1-1.6-1.6-3.4-1.6-5.3C6.3 9.6 10.7 5.3 16 5.3s9.7 4.3 9.7 9.6-4.3 9.8-9.7 9.8zm5.3-7.2c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
   <script src="script.js"></script>
 </body>
 </html>
