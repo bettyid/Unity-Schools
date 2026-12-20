@@ -328,3 +328,6 @@ p{margin:0 0 16px}
 /* Motto readability over the pale building facade */
 .hero-motto{text-shadow:0 2px 3px rgba(0,0,0,.55),0 8px 36px rgba(0,0,0,.65)}
 .motto-success{filter:drop-shadow(0 2px 2px rgba(0,0,0,.65)) drop-shadow(0 8px 26px rgba(0,0,0,.65))}
+
+/* "success" in a solid decorative font so it reads clearly on the photo */
+.motto-success{font-family:"Cinzel Decorative",Fraunces,Georgia,serif;font-weight:700}
