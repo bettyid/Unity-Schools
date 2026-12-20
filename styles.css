@@ -306,3 +306,21 @@ p{margin:0 0 16px}
   .hero-arrow{width:60px;height:60px}
   .floating-whatsapp{width:60px;height:60px;right:18px;bottom:96px}
 }
+
+/* ===== Hero final — school image, motto, one CTA (Joseph, 2026-12-20) ===== */
+.nav-toggle{background:#1c2b3a}
+.site-nav a:not(.nav-enroll):hover{color:#e86a10}
+.hero{background:#14181d;text-align:center}
+.hero-slide{opacity:1;transform:none;animation:none}
+.hero-overlay{background:linear-gradient(180deg,rgba(0,0,0,.20) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
+.hero-content{position:relative;z-index:2;width:min(var(--max),calc(100% - 40px));margin-inline:auto;padding:180px 0 130px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-motto{width:70%;margin:0 auto;color:#fff;line-height:1.15;text-shadow:0 6px 34px rgba(0,0,0,.65)}
+.motto-serif{font-family:Fraunces,Georgia,serif;font-style:normal;font-weight:600;font-size:clamp(2.1rem,4.6vw,3.6rem);color:#fff}
+.motto-success{font-family:"Almendra Display","Cinzel Decorative",Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(2.9rem,6.8vw,5.6rem);letter-spacing:.02em;color:#fff;background:none;-webkit-text-fill-color:#fff;filter:drop-shadow(0 6px 22px rgba(0,0,0,.6))}
+.btn-enroll{display:inline-block;margin-top:44px;background:#fff;color:#1c2b3a;font-weight:800;font-size:1.08rem;text-decoration:none;padding:19px 46px;border-radius:14px;box-shadow:0 18px 42px rgba(0,0,0,.38);transition:transform .2s ease,box-shadow .2s ease}
+.btn-enroll:hover{transform:translateY(-2px);background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+@media (max-width:640px){
+  .hero-content{padding:150px 0 110px;width:calc(100% - 36px)}
+  .hero-motto{width:88%}
+  .btn-enroll{padding:17px 34px;font-size:1rem}
+}
