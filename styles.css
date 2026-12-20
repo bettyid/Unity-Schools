@@ -225,9 +225,19 @@ p{margin:0 0 16px}
   .cta-actions,.cta-actions .btn{width:100%}
 }
 
-/* Hero entrance stagger */
-.hero-content .reveal:nth-child(2){transition-delay:.12s}
-.hero-content .reveal:nth-child(3){transition-delay:.24s}
-.hero-content .reveal:nth-child(4){transition-delay:.36s}
-.hero-content .reveal:nth-child(5){transition-delay:.5s}
-.hero-content .reveal:nth-child(6){transition-delay:.64s}
+
+/* Hero — clean layout (Joseph's spec) */
+.hero{justify-content:flex-start}
+.hero-overlay{background:linear-gradient(180deg,rgba(5,20,45,.45) 0%,rgba(5,20,45,.08) 38%,rgba(10,15,30,.28) 100%)}
+.hero-content{width:100%;padding:19vh 0 60px;text-align:center}
+.hero-title{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(3.4rem,11vw,9rem);line-height:1;letter-spacing:0;color:#fff;margin:0;text-shadow:0 6px 34px rgba(0,0,0,.55)}
+.hero-motto{width:70%;margin:34px auto 0;color:#fff;line-height:1.2;text-shadow:0 5px 26px rgba(0,0,0,.6)}
+.motto-serif{font-family:Fraunces,Georgia,serif;font-style:normal;font-weight:600;font-size:clamp(1.6rem,4.2vw,3rem);color:#fff}
+.motto-success{font-family:"Almendra Display","Cinzel Decorative",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6.4vw,4.8rem);letter-spacing:.02em;color:#fff;background:none;-webkit-text-fill-color:#fff;filter:drop-shadow(0 5px 18px rgba(0,0,0,.55))}
+.btn-enroll{display:inline-block;margin-top:46px;background:#fff;color:#1c2b3a;font-weight:800;font-size:1.05rem;text-decoration:none;padding:18px 44px;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn-enroll:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(0,0,0,.42)}
+@media (max-width:760px){
+  .hero-content{padding-top:16vh}
+  .hero-motto{width:70%}
+  .btn-enroll{padding:16px 32px}
+}
