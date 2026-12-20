@@ -324,3 +324,7 @@ p{margin:0 0 16px}
   .hero-motto{width:88%}
   .btn-enroll{padding:17px 34px;font-size:1rem}
 }
+
+/* Motto readability over the pale building facade */
+.hero-motto{text-shadow:0 2px 3px rgba(0,0,0,.55),0 8px 36px rgba(0,0,0,.65)}
+.motto-success{filter:drop-shadow(0 2px 2px rgba(0,0,0,.65)) drop-shadow(0 8px 26px rgba(0,0,0,.65))}
