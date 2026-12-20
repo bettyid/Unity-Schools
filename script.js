@@ -15,6 +15,12 @@ siteNav?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+// Header turns solid after scrolling past the hero top
+const header = document.querySelector('.site-header');
+const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
 // Reveal sections as they scroll into view
 const revealObserver = new IntersectionObserver(
   (entries) => entries.forEach((e) => {
