@@ -245,3 +245,20 @@ footer{background:var(--green-deep);color:#cfe5d4;padding:38px 0}
 .map-card{grid-column:1/-1;display:grid;gap:6px;background:linear-gradient(140deg,var(--green),var(--green-deep));color:#fff;text-decoration:none;border-radius:26px;padding:34px}
 .map-card strong{font-size:1.5rem;letter-spacing:-.02em}
 .map-card span{color:#cfe5d4}
+
+/* === Hero video final-frame fallback (2026-12-22 bug fix) ===
+   Android Chrome can reclaim the decoded frame of an ended/offscreen
+   video, leaving a black/transparent surface over the green hero.
+   The extracted final frame sits BEHIND the video at all times, and
+   once playback ends the video fades out to reveal that identical
+   frame, so the hero image can never disappear on scroll return. */
+.hero-media{background:var(--green-deep) url("assets/hero-final.jpg") center/cover no-repeat}
+.hero-media video{opacity:1;transition:opacity .25s ease}
+.hero-media.video-ended video{opacity:0}
+@media(max-width:860px){
+ .hero-media{background:var(--green-deep) url("assets/hero-final.jpg") center/cover no-repeat}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-media{background:var(--green-deep) url("assets/hero-final.jpg") center/cover no-repeat}
+ .hero-media video{transition:none}
+}

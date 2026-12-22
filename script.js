@@ -15,11 +15,28 @@ const navEl = document.getElementById('nav');
 const setNav = () => navEl.classList.toggle('scrolled', window.scrollY > 40);
 addEventListener('scroll', setNav, { passive: true }); setNav();
 
-// Hero video: play once, hold last frame (no loop/restart)
+// Hero video: play once, then reveal the final-frame background image
+// behind it (CSS .hero-media background = assets/hero-final.jpg).
+// Android Chrome may reclaim the decoded frame of an ended/offscreen
+// video, so the held frame must not depend on the <video> surface.
 const heroVideo = document.getElementById('heroVideo');
 if (heroVideo) {
-  if (reduced) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
-  heroVideo.addEventListener('ended', () => { heroVideo.pause(); });
+  const heroMedia = heroVideo.closest('.hero-media');
+  const showFinalFrame = () => { if (heroMedia) heroMedia.classList.add('video-ended'); };
+  if (reduced) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); showFinalFrame(); }
+  heroVideo.addEventListener('ended', () => { heroVideo.pause(); showFinalFrame(); });
+  heroVideo.addEventListener('error', showFinalFrame, true);
+  // If the browser dropped the frame while offscreen, re-assert the
+  // final frame on return; if it never finished, resume playback.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting || reduced) return;
+      if (heroVideo.ended) { showFinalFrame(); }
+      else if (heroVideo.paused && heroVideo.readyState >= 2) {
+        heroVideo.play().catch(showFinalFrame);
+      }
+    }, { threshold: 0.1 }).observe(heroVideo);
+  }
 }
 
 // Mobile menu
