@@ -35,7 +35,7 @@ panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 
 // Enquiry -> WhatsApp
-document.getElementById('enquiryForm').addEventListener('submit', e => {
+var enquiryFormEl=document.getElementById('enquiryForm'); if(enquiryFormEl) enquiryFormEl.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const text = `Hello Unity Schools, I am ${f.get('parent')}. I want to enroll my child in ${f.get('level')}.${f.get('message') ? ' ' + f.get('message') : ''}`;
@@ -66,7 +66,7 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
       scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:0.8}});
   });
   // Staggered reveals: stages, steps, gallery, facts
-  [['.facts div',0.08],['.welcome-copy > *',0.09],['.why-grid article',0.09],['.stages li',0.09],['.steps li',0.12],['.checklist li',0.08],['.gallery-grid figure',0.1],['details',0.07]].forEach(([sel,stag])=>{
+  [['.welcome-copy > *',0.09],['.why-grid article',0.09],['.values-grid article',0.09],['.care-note',0.09],['.stages li',0.09],['.steps li',0.12],['.checklist li',0.08],['.gallery-grid figure',0.1],['details',0.07]].forEach(([sel,stag])=>{
     gsap.from(sel,{y:36,opacity:0,duration:0.85,stagger:stag,ease:'power3.out',
       scrollTrigger:{trigger:sel,start:'top 88%'}});
   });
