@@ -1,25 +1,9 @@
-# Unity Schools Sango Ota — Website
+# Unity Schools, Sango Ota
 
-A professional, modern, fully responsive website for **Unity Schools Sango Ota**
-(29 Liberty Avenue, Ota, Ogun State · 0803 656 1110 · Mon–Fri, 8am–5pm).
+Production website: https://unity-schools.vercel.app
 
-Design: cream + light orange, responsive hero section, About, Academics,
-Admissions (with enquiry form), Gallery, FAQs and Contact.
+The Home of Success — Preschool, Primary and Secondary School in Sango Ota, Ifo, Ogun State. Creche to SS3, 29 Liberty Ave, Ota, Ogun. WhatsApp/phone 0803 656 1110.
 
-## Files
+Pages: index.html (home), enroll.html (enrollment form to WhatsApp), book.html (book a session).
 
-- `index.html` — page content and structure
-- `styles.css` — all styling, including mobile/tablet responsive layout
-- `script.js` — mobile menu, scroll animations, admission enquiry form
-- `vercel.json` — Vercel deployment settings
-
-No build step needed. Open `index.html` in a browser, or deploy the folder to
-Vercel / GitHub Pages as a static site.
-
-## Before going fully live, confirm with the school
-
-1. School levels offered (Early Years / Primary / Secondary copy is a starting point)
-2. Whether 0803 656 1110 is on WhatsApp (the enquiry form sends there)
-3. Real photos of the school to replace the placeholder gallery images
-4. School logo, motto, email address and social media links
-5. Current fees / admission requirements if they should be published
+Binary assets (hero video, photos, fonts) are stored as base64 text under assets-b64/ because the push route is UTF-8 only; Vercel runs decode-assets.js at build time to restore them under assets/. Photos are licensed stock to replace with school photos when supplied.

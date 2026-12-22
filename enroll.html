@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enroll now — Unity Schools, Sango Ota</title>
+<meta name="description" content="Enroll your child at Unity Schools, Sango Ota. Creche to SS3. Fill the form and send it straight to the school on WhatsApp.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="enroll.css">
+</head>
+<body class="enroll-page">
+<a class="skip" href="#enrollForm">Skip to enrollment form</a>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Unity Schools home"><span class="mark" aria-hidden="true">U</span>Unity Schools</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">About</a><a href="index.html#academics">Academics</a><a href="index.html#admissions">Admissions</a><a href="index.html#gallery">Gallery</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="menu enroll-back" href="index.html">Back to site</a>
+</header>
+
+<main class="enroll-main">
+  <section class="enroll-hero" aria-labelledby="enrollTitle">
+    <p class="enroll-kicker">Admissions open · Creche to SS3</p>
+    <h1 id="enrollTitle">Enroll your child in <span class="curvy-accent enroll-curvy">Success</span></h1>
+    <p class="enroll-lede">Fill this in once. When you tap <strong>Send to WhatsApp</strong>, everything you wrote loads into a message to the school — you just press send there.</p>
+    <ol class="enroll-progress" aria-label="Form steps">
+      <li><span>1</span>Parent</li>
+      <li><span>2</span>Children</li>
+      <li><span>3</span>Send</li>
+    </ol>
+  </section>
+
+  <form class="enroll-card" id="enrollForm" novalidate>
+    <section class="enroll-step" aria-labelledby="stepParent">
+      <div class="step-head"><span class="step-num" aria-hidden="true">1</span><div><h2 id="stepParent">Parent or guardian</h2><p>Who should the school reply to?</p></div></div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="parentName">Parent / guardian name</label>
+          <input id="parentName" name="parentName" type="text" autocomplete="name" placeholder="e.g. Mrs Adaeze Okafor" required>
+          <p class="field-error" id="err-parentName" hidden>Please add your name so we know who is writing.</p>
+        </div>
+        <div class="field">
+          <label for="parentPhone">Phone number <span class="optional">(WhatsApp)</span></label>
+          <input id="parentPhone" name="parentPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 000 0000" required>
+          <p class="field-error" id="err-parentPhone" hidden>Please add a phone number we can reach you on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="enroll-step" aria-labelledby="stepChildren">
+      <div class="step-head"><span class="step-num" aria-hidden="true">2</span><div><h2 id="stepChildren">Your children</h2><p>Tell us how many, then a little about each one.</p></div></div>
+      <div class="field count-field">
+        <label for="childCount">How many children are you enrolling?</label>
+        <div class="stepper">
+          <button type="button" id="countMinus" aria-label="One fewer child">−</button>
+          <input id="childCount" name="childCount" type="number" min="1" max="6" step="1" value="1" inputmode="numeric" aria-describedby="countHint">
+          <button type="button" id="countPlus" aria-label="One more child">+</button>
+        </div>
+        <p class="hint" id="countHint">Up to 6 children on one form. Enrolling more? Send this one, then start another.</p>
+      </div>
+      <div id="childrenList"></div>
+    </section>
+
+    <section class="enroll-step" aria-labelledby="stepHome">
+      <div class="step-head"><span class="step-num" aria-hidden="true">3</span><div><h2 id="stepHome">Home and anything else</h2><p>Almost done — then it goes straight to WhatsApp.</p></div></div>
+      <div class="field">
+        <label for="homeAddress">Home address</label>
+        <textarea id="homeAddress" name="homeAddress" rows="2" autocomplete="street-address" placeholder="House, street and area — e.g. 12 Adeola Street, Sango Ota" required></textarea>
+        <p class="field-error" id="err-homeAddress" hidden>Please add your home address.</p>
+      </div>
+      <div class="field">
+        <label for="message">Message for the school <span class="optional">(optional)</span></label>
+        <textarea id="message" name="message" rows="3" placeholder="Questions about fees, resumption, transport — anything you want to ask"></textarea>
+      </div>
+
+      <div class="review" aria-live="polite">
+        <h3>Your WhatsApp message will say</h3>
+        <pre id="reviewText"></pre>
+      </div>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="btn btn-whatsapp" type="submit">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2m0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.3a8.1 8.1 0 0 1-1.24-4.32c0-4.47 3.64-8.11 8.12-8.11 4.47 0 8.11 3.64 8.11 8.11s-3.64 8.12-8.11 8.12m4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.63.79-.78.95-.14.17-.29.19-.53.06-.25-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.24-.02-.37.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.88 2.4 1 2.56.13.17 1.74 2.65 4.21 3.72.59.25 1.05.4 1.4.52.6.18 1.13.16 1.56.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.17-.46-.29"/></svg>
+        Send to WhatsApp
+      </button>
+      <p class="small send-note">Opens WhatsApp to the school on <strong>0803 656 1110</strong> with your details already typed. Nothing is sent until you press send in WhatsApp.</p>
+    </section>
+  </form>
+
+  <p class="enroll-alt">Prefer to talk first? <a href="tel:+2348036561110">Call 0803 656 1110</a> · Mon to Fri, 8am to 5pm · 29 Liberty Ave, Ota, Ogun</p>
+</main>
+
+<footer>
+  <div class="wrap foot"><strong>Unity Schools</strong><span>The Home of Success</span><span>29 Liberty Ave, Ota, Ogun</span><a href="tel:+2348036561110">0803 656 1110</a></div>
+</footer>
+
+<template id="childTemplate">
+  <fieldset class="child-card">
+    <legend><span class="child-badge" aria-hidden="true"></span><span class="child-title"></span></legend>
+    <div class="field-grid">
+      <div class="field">
+        <label>Child's full name</label>
+        <input type="text" data-field="name" autocomplete="off" placeholder="e.g. Chiamaka Okafor" required>
+        <p class="field-error" hidden>Please add this child's name.</p>
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input type="number" data-field="age" min="1" max="20" step="1" inputmode="numeric" placeholder="e.g. 7" required>
+        <p class="field-error" hidden>Please add an age between 1 and 20.</p>
+      </div>
+      <div class="field">
+        <label>Class applying for</label>
+        <select data-field="class" required>
+          <option value="">Choose a class</option>
+          <optgroup label="Early years"><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option></optgroup>
+          <optgroup label="Primary"><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option></optgroup>
+          <optgroup label="Junior Secondary"><option>JSS1</option><option>JSS2</option><option>JSS3</option></optgroup>
+          <optgroup label="Senior Secondary"><option>SS1</option><option>SS2</option><option>SS3</option></optgroup>
+        </select>
+        <p class="field-error" hidden>Please choose a class.</p>
+      </div>
+      <div class="field">
+        <label>Previous school <span class="optional">(optional)</span></label>
+        <input type="text" data-field="previous" autocomplete="off" placeholder="Leave blank if this is their first school">
+      </div>
+    </div>
+  </fieldset>
+</template>
+
+<script src="enroll.js"></script>
+</body></html>

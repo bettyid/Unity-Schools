@@ -1,68 +1,78 @@
-// Unity Schools Sango Ota — site interactions
-const navToggle = document.querySelector('.nav-toggle');
-const siteNav = document.querySelector('#site-nav');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-navToggle?.addEventListener('click', () => {
-  const open = siteNav.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+// Admission session auto-updates every September (no manual edit next year):
+// Sep-Dec -> currentYear/(currentYear+1); Jan-Aug -> (currentYear-1)/currentYear.
+(function () {
+  var el = document.getElementById('admissionSession');
+  if (!el) return;
+  var now = new Date();
+  var startYear = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
+  el.textContent = 'Admissions open for ' + startYear + '/' + (startYear + 1) + ' session.';
+})();
+
+// Transparent menu over hero, solid on scroll
+const navEl = document.getElementById('nav');
+const setNav = () => navEl.classList.toggle('scrolled', window.scrollY > 40);
+addEventListener('scroll', setNav, { passive: true }); setNav();
+
+// Hero video: play once, hold last frame (no loop/restart)
+const heroVideo = document.getElementById('heroVideo');
+if (heroVideo) {
+  if (reduced) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+  heroVideo.addEventListener('ended', () => { heroVideo.pause(); });
+}
+
+// Mobile menu
+const btn = document.getElementById('menuBtn');
+const panel = document.getElementById('mobileNav');
+btn.addEventListener('click', () => {
+  const open = panel.hidden;
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+});
+panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  panel.hidden = true; btn.setAttribute('aria-expanded', 'false');
+}));
+
+// Enquiry -> WhatsApp
+document.getElementById('enquiryForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `Hello Unity Schools, I am ${f.get('parent')}. I want to enroll my child in ${f.get('level')}.${f.get('message') ? ' ' + f.get('message') : ''}`;
+  window.open('https://wa.me/2348036561110?text=' + encodeURIComponent(text), '_blank', 'noopener');
 });
 
-siteNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    siteNav.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// Header turns solid after scrolling past the hero top
-const header = document.querySelector('.site-header');
-const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// Reveal sections as they scroll into view
-const revealObserver = new IntersectionObserver(
-  (entries) => entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      revealObserver.unobserve(e.target);
-    }
-  }),
-  { threshold: 0.12 }
-);
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-// Admission enquiry -> WhatsApp message to the school office
-const form = document.querySelector('#enquiry-form');
-const note = document.querySelector('#form-note');
-
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const parent = String(data.get('parent') || '').trim();
-  const phone = String(data.get('phone') || '').trim();
-
-  if (!parent || !phone) {
-    note.textContent = 'Please add your name and phone number so the school can reach you.';
-    return;
+// Cinematic scroll: Lenis + GSAP hero push-in / motto settle (one main effect)
+if (!reduced && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
+      });
+    });
   }
-
-  const lines = [
-    'Hello Unity Schools Sango Ota, I would like to make an admission enquiry.',
-    `Parent/Guardian: ${parent}`,
-    `Phone: ${phone}`,
-  ];
-  const age = String(data.get('age') || '').trim();
-  const level = String(data.get('level') || '').trim();
-  const message = String(data.get('message') || '').trim();
-  if (age) lines.push(`Child's age: ${age}`);
-  if (level) lines.push(`Class applying for: ${level}`);
-  if (message) lines.push(`Message: ${message}`);
-
-  note.textContent = 'Opening WhatsApp with your enquiry…';
-  window.open(`https://wa.me/2348036561110?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-});
-
-document.querySelector('#year').textContent = new Date().getFullYear();
-
+  // Giant typography scrub (coffee-concept lesson: words move with scroll)
+  gsap.fromTo('.giant-track',{xPercent:2},{xPercent:-46,ease:'none',
+    scrollTrigger:{trigger:'.giant-band',start:'top bottom',end:'bottom top',scrub:0.7}});
+  // Parallax on photography (transform only)
+  document.querySelectorAll('.photo-tall img,.gallery-grid img').forEach(img=>{
+    gsap.fromTo(img,{y:-18,scale:1.08},{y:18,scale:1.08,ease:'none',
+      scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:0.8}});
+  });
+  // Staggered reveals: stages, steps, gallery, facts
+  [['.facts div',0.08],['.welcome-copy > *',0.09],['.why-grid article',0.09],['.stages li',0.09],['.steps li',0.12],['.checklist li',0.08],['.gallery-grid figure',0.1],['details',0.07]].forEach(([sel,stag])=>{
+    gsap.from(sel,{y:36,opacity:0,duration:0.85,stagger:stag,ease:'power3.out',
+      scrollTrigger:{trigger:sel,start:'top 88%'}});
+  });
+  gsap.from('.enquiry',{y:44,opacity:0,rotate:-0.6,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:'.enquiry',start:'top 86%'}});
+  // Final motto bookend scale-in
+  gsap.from('.final h2',{scale:0.92,opacity:0,duration:1.1,ease:'power3.out',
+    scrollTrigger:{trigger:'.final',start:'top 72%'}});
+}

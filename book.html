@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a session — Unity Schools, Sango Ota</title>
+<meta name="description" content="Book a session with Unity Schools, Sango Ota. Choose a preferred date and time, Monday to Friday, 8am to 5pm, and send it to the school on WhatsApp.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="enroll.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body class="enroll-page book-page">
+<a class="skip" href="#bookForm">Skip to booking form</a>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Unity Schools home"><span class="mark" aria-hidden="true">U</span>Unity Schools</a>
+  <nav aria-label="Main">
+    <a href="index.html#about">Welcome</a><a href="index.html#why">Why Unity</a><a href="index.html#academics">Academics</a><a href="index.html#admissions">Admissions</a><a href="index.html#gallery">Gallery</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="menu enroll-back" href="index.html">Back to site</a>
+</header>
+
+<main class="enroll-main">
+  <section class="enroll-hero" aria-labelledby="bookTitle">
+    <p class="enroll-kicker">Monday to Friday · 8am to 5pm · Sango Ota</p>
+    <h1 id="bookTitle">Book a <span class="curvy-accent enroll-curvy">session</span></h1>
+    <p class="enroll-lede">Choose the date and time that suits you. When you tap <strong>Send to WhatsApp</strong>, your request loads into a message to the school — you just press send there, and the school confirms.</p>
+    <ol class="enroll-progress" aria-label="Booking steps">
+      <li><span>1</span>Your details</li>
+      <li><span>2</span>Date and time</li>
+      <li><span>3</span>Send</li>
+    </ol>
+  </section>
+
+  <form class="enroll-card" id="bookForm" novalidate>
+    <section class="enroll-step" aria-labelledby="stepWho">
+      <div class="step-head"><span class="step-num" aria-hidden="true">1</span><div><h2 id="stepWho">Your details</h2><p>Who is booking the session?</p></div></div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="bookName">Your name</label>
+          <input id="bookName" name="name" type="text" autocomplete="name" placeholder="e.g. Mr Adewale Johnson" required>
+          <p class="field-error" id="err-name" hidden>Please add your name so the school knows who is coming.</p>
+        </div>
+        <div class="field">
+          <label for="bookPhone">Phone number <span class="optional">(WhatsApp)</span></label>
+          <input id="bookPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 000 0000" required>
+          <p class="field-error" id="err-phone" hidden>Please add a phone number the school can reply on.</p>
+        </div>
+        <div class="field">
+          <label for="bookClass">Child's class <span class="optional">(optional)</span></label>
+          <select id="bookClass" name="level">
+            <option value="">Choose a stage</option>
+            <option>Creche</option><option>Nursery</option><option>Primary</option>
+            <option>Junior Secondary (JSS)</option><option>Senior Secondary (SS)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bookTopic">What would you like to discuss? <span class="optional">(optional)</span></label>
+          <input id="bookTopic" name="topic" type="text" placeholder="e.g. Admission and fees for Primary 3">
+        </div>
+      </div>
+    </section>
+
+    <section class="enroll-step" aria-labelledby="stepWhen">
+      <div class="step-head"><span class="step-num" aria-hidden="true">2</span><div><h2 id="stepWhen">Preferred date and time</h2><p>School hours are Monday to Friday, 8am to 5pm.</p></div></div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="bookDate">Preferred date</label>
+          <input id="bookDate" name="date" type="date" required>
+          <p class="field-error" id="err-date" hidden>Please choose a weekday, Monday to Friday.</p>
+        </div>
+        <div class="field">
+          <label for="bookTime">Preferred time</label>
+          <select id="bookTime" name="time" required>
+            <option value="">Choose a time</option>
+          </select>
+          <p class="field-error" id="err-time" hidden>Please choose a time between 8am and 5pm.</p>
+        </div>
+      </div>
+      <p class="hint" id="whenHint">Pick a day and we will show the times still available that day.</p>
+    </section>
+
+    <section class="enroll-step" aria-labelledby="stepSend">
+      <div class="step-head"><span class="step-num" aria-hidden="true">3</span><div><h2 id="stepSend">Send to the school</h2><p>Check your message, then send it on WhatsApp.</p></div></div>
+      <div class="review" aria-live="polite">
+        <h3>Your WhatsApp message will say</h3>
+        <pre id="bookReview"></pre>
+      </div>
+      <p class="form-error" id="bookError" role="alert" hidden></p>
+      <button class="btn btn-whatsapp book-send" type="submit">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2m0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.3a8.1 8.1 0 0 1-1.24-4.32c0-4.47 3.64-8.11 8.12-8.11 4.47 0 8.11 3.64 8.11 8.11s-3.64 8.12-8.11 8.12m4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.23-.08-.39-.12-.56.12-.16.25-.63.79-.78.95-.14.17-.29.19-.53.06-.25-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.15-.24-.02-.37.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.88 2.4 1 2.56.13.17 1.74 2.65 4.21 3.72.59.25 1.05.4 1.4.52.6.18 1.13.16 1.56.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.17-.46-.29"/></svg>
+        Send to WhatsApp
+      </button>
+      <p class="small send-note">Opens WhatsApp to the school on <strong>0803 656 1110</strong> with your booking request already typed. Nothing is sent until you press send in WhatsApp, and the session is confirmed when the school replies.</p>
+    </section>
+  </form>
+
+  <p class="enroll-alt">Prefer to enroll straight away? <a href="enroll.html">Enroll now</a> · Or call <a href="tel:+2348036561110">0803 656 1110</a> · 29 Liberty Ave, Ota, Ogun</p>
+</main>
+
+<footer>
+  <div class="wrap foot"><strong>Unity Schools</strong><span>The Home of Success</span><span>29 Liberty Ave, Ota, Ogun</span><a href="tel:+2348036561110">0803 656 1110</a></div>
+</footer>
+<script src="book.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+/* Enroll page — smooth card UI matching site system */
+.enroll-page{background:linear-gradient(180deg,#eef4e6 0,var(--cream) 340px)}
+.enroll-back{display:inline-block;text-decoration:none}
+.enroll-main{width:min(860px,100% - 32px);margin-inline:auto;padding:132px 0 72px}
+.enroll-hero{text-align:center;margin-bottom:34px}
+.enroll-kicker{margin:0 auto 14px;font-weight:700;color:var(--green-bright);font-size:.95rem}
+.enroll-hero h1{font-size:clamp(2.5rem,7vw,4.4rem);margin-bottom:16px}
+.enroll-curvy{color:var(--green-bright);text-shadow:none;font-size:1.32em}
+.enroll-lede{margin-inline:auto;color:var(--muted);font-size:1.08rem}
+.enroll-progress{list-style:none;display:flex;justify-content:center;gap:10px;padding:0;margin:26px 0 0;flex-wrap:wrap}
+.enroll-progress li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;background:var(--paper);border:1px solid var(--line);padding:7px 16px 7px 8px;border-radius:999px}
+.enroll-progress span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-size:.85rem}
+
+.enroll-card{background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 70px rgba(11,53,32,.13);padding:clamp(24px,5vw,48px);display:grid;gap:8px}
+.enroll-step{padding:26px 0 30px;border-bottom:1px dashed var(--line);display:grid;gap:20px}
+.enroll-step:first-child{padding-top:4px}
+.enroll-step:last-child{border-bottom:0;padding-bottom:6px}
+.step-head{display:flex;gap:16px;align-items:flex-start}
+.step-num{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--green);color:#fff;font-family:var(--sans);font-weight:800;font-size:1.25rem;box-shadow:0 10px 22px rgba(20,83,45,.28)}
+.step-head h2{font-size:clamp(1.45rem,3.4vw,1.9rem);margin-bottom:4px}
+.step-head p{margin:0;color:var(--muted);font-size:.98rem}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:8px;align-content:start}
+.field label{font-weight:700;font-size:.96rem}
+.optional{color:var(--muted);font-weight:500}
+.hint{margin:0;color:var(--muted);font-size:.88rem}
+.field input,.field select,.field textarea{font:500 1rem var(--sans);padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);width:100%;transition:border-color .18s,box-shadow .18s}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green-bright);outline:none;box-shadow:0 0 0 4px #d9ecd9}
+.field [aria-invalid="true"]{border-color:#c0452f;box-shadow:0 0 0 3px #f6ddd6}
+.field-error{margin:0;color:#a63a26;font-size:.9rem;font-weight:600}
+
+.count-field{max-width:420px}
+.stepper{display:flex;align-items:stretch;gap:10px}
+.stepper button{flex:0 0 54px;border:1.5px solid var(--line);background:#eef4e6;color:var(--green-deep);font:800 1.4rem var(--sans);border-radius:16px;cursor:pointer;transition:background .18s,transform .18s}
+.stepper button:hover{background:#dfeccf}
+.stepper button:active{transform:scale(.96)}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+.stepper input{text-align:center;font-weight:800;font-size:1.2rem}
+
+.child-card{border:1.5px solid #d7e5cf;background:linear-gradient(180deg,#fbfef7,#f4f9ec);border-radius:24px;padding:22px;margin:0 0 18px;min-width:0;animation:childIn .45s cubic-bezier(.22,1,.36,1)}
+.child-card:last-child{margin-bottom:0}
+@keyframes childIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.child-card legend{padding:0 8px;font-weight:800;font-size:1.08rem;letter-spacing:-.01em}
+.child-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green-bright);color:#fff;font-size:.9rem;margin-right:9px;vertical-align:-8px}
+
+.review{background:#0b3520;color:#e6f3e8;border-radius:22px;padding:22px 24px}
+.review h3{margin-bottom:10px;font-size:1.05rem;color:#a7e8bb}
+.review pre{margin:0;white-space:pre-wrap;word-break:break-word;font:500 .95rem/1.65 var(--sans)}
+.form-error{margin:0;background:#fbeae5;border:1px solid #eec2b6;color:#8f3120;border-radius:16px;padding:14px 18px;font-weight:700}
+.btn-whatsapp{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;background:#1faa55;font-size:1.12rem;padding:19px 32px;box-shadow:0 16px 34px rgba(31,170,85,.32)}
+.btn-whatsapp:hover{background:#178a44}
+.send-note{text-align:center;margin:0}
+.enroll-alt{text-align:center;color:var(--muted);margin:28px auto 0}
+.enroll-alt a{font-weight:800;text-underline-offset:4px}
+
+@media(max-width:640px){
+ .enroll-main{padding-top:112px}
+ .field-grid{grid-template-columns:1fr}
+ .enroll-card{border-radius:24px}
+ .child-card{padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .child-card{animation:none}
+ .stepper button:active{transform:none}
+}
+
+/* Form pages: solid nav (hero transparent-nav rules must not wash out text) */
+.enroll-page .nav{background:rgba(255,253,247,.96);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(11,53,32,.18);padding:10px 12px 10px 18px;border-radius:999px}
+.enroll-page .nav .brand,.enroll-page .nav nav a{color:var(--ink);text-shadow:none}
+.enroll-page .nav nav a:hover{background:#e9f2e4}
+.enroll-page .enroll-back{background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
