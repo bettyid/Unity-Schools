@@ -3,11 +3,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Admission session auto-updates every September (no manual edit next year):
 // Sep-Dec -> currentYear/(currentYear+1); Jan-Aug -> (currentYear-1)/currentYear.
 (function () {
-  var el = document.getElementById('admissionSession');
-  if (!el) return;
+  var els = document.querySelectorAll('.admissionSession');
+  if (!els.length) return;
   var now = new Date();
   var startYear = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
-  el.textContent = 'Admissions open for ' + startYear + '/' + (startYear + 1) + ' session.';
+  els.forEach(function(el){ el.textContent = 'Admissions open for ' + startYear + '/' + (startYear + 1); });
 })();
 
 // Transparent menu over hero, solid on scroll
@@ -76,3 +76,12 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
   gsap.from('.final h2',{scale:0.92,opacity:0,duration:1.1,ease:'power3.out',
     scrollTrigger:{trigger:'.final',start:'top 72%'}});
 }
+
+// Mobile bottom bar appears after hero scrolls away
+(function(){
+  var bar=document.getElementById('mobileBottomBar'); var hero=document.querySelector('.hero');
+  if(!bar||!hero||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(entries){
+    bar.classList.toggle('show', !entries[0].isIntersecting);
+  },{threshold:0.05}).observe(hero);
+})();
